@@ -224,10 +224,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const userId = req.session.userId!;
       const { chatId, content } = sendMessageSchema.parse(req.body);
 
-      // Validate GTTC-related content
+      // Validate educational content
       if (!chatService.isGTTCRelated(content)) {
         return res.status(400).json({
-          message: "I can only answer questions related to GTTC courses, policies, and procedures. Please ask a GTTC-specific question."
+          message: "I can help with educational topics, academic questions, course content, study guidance, and GTTC-specific matters. Please ask an education-related question."
         });
       }
 

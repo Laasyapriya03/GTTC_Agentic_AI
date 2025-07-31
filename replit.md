@@ -2,7 +2,7 @@
 
 ## Overview
 
-This is a full-stack web application built with React frontend and Express backend that implements an AI-powered chatbot with educational content focus. The application allows users to register, login, and have conversations with an AI assistant that has specialized knowledge about academic courses and programs. Users can upload documents to enhance the knowledge base and provide feedback on AI responses.
+This is a full-stack web application built with React frontend and Express backend that implements an AI-powered educational chatbot. The application allows GTTC students to register with @gttc.gov.in emails, login, and have conversations with an AI assistant that helps with educational topics, academic questions, and GTTC-specific matters. Users can upload documents to enhance the knowledge base and provide feedback on AI responses.
 
 ## User Preferences
 
@@ -47,7 +47,7 @@ Preferred communication style: Simple, everyday language.
 - **Custom knowledge base** with GTTC (Government Tool Room and Training Centre) specific information
 - **Context-aware responses** using chat history and uploaded documents
 - **Smart document processing** for enhancing AI knowledge base with relevance scoring
-- **Flexible GTTC content filtering** that accepts GTTC-related queries and document questions
+- **Flexible educational content filtering** that accepts education-related queries, GTTC-specific questions, and document questions
 - **Intelligent document search** that matches user queries with uploaded content
 
 ### File Handling

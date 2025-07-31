@@ -130,28 +130,50 @@ export class GTTCKnowledgeBase {
     'cs 101', 'cs 201', 'cs 301', 'math 101', 'math 150', 'math 201', 'eng 101', 'eng 201'
   ];
 
-  isGTTCRelated(content: string): boolean {
+  isEducationRelated(content: string): boolean {
     const normalizedContent = content.toLowerCase();
     
-    // Check for GTTC keywords
-    const hasGTTCKeywords = this.gttcKeywords.some(keyword => 
-      normalizedContent.includes(keyword)
-    );
-    
-    // Check for document-related questions
-    const documentKeywords = [
+    // Educational keywords - much broader scope
+    const educationKeywords = [
+      // Academic subjects
+      'course', 'class', 'subject', 'program', 'degree', 'major', 'minor',
+      'mathematics', 'math', 'calculus', 'algebra', 'statistics', 'geometry',
+      'computer science', 'programming', 'coding', 'software', 'algorithm',
+      'engineering', 'physics', 'chemistry', 'biology', 'science',
+      'english', 'literature', 'writing', 'history', 'philosophy',
+      'economics', 'business', 'accounting', 'finance',
+      
+      // Academic processes
+      'study', 'learn', 'education', 'academic', 'school', 'university', 'college',
+      'student', 'teacher', 'professor', 'instructor', 'tutor',
+      'assignment', 'homework', 'project', 'exam', 'test', 'quiz',
+      'grade', 'gpa', 'credit', 'semester', 'quarter',
+      'registration', 'enrollment', 'admission', 'application',
+      'scholarship', 'financial aid', 'tuition',
+      
+      // Learning concepts
+      'explain', 'help', 'understand', 'learn about', 'teach',
+      'definition', 'concept', 'theory', 'principle', 'method',
+      'solution', 'answer', 'problem', 'question',
+      
+      // Document and content queries
       'document', 'uploaded', 'file', 'pdf', 'text', 'content',
-      'explain', 'summarize', 'what is', 'tell me about', 'describe',
-      'analyze', 'review', 'information', 'details', 'about this'
+      'summarize', 'what is', 'tell me about', 'describe',
+      'analyze', 'review', 'information', 'details',
+      
+      // GTTC specific (keeping for compatibility)
+      ...this.gttcKeywords
     ];
     
-    const isDocumentQuery = documentKeywords.some(keyword => 
+    // Accept educational content
+    return educationKeywords.some(keyword => 
       normalizedContent.includes(keyword)
     );
-    
-    // Accept if it has GTTC keywords OR if it's asking about documents
-    // (since documents are uploaded to enhance GTTC knowledge base)
-    return hasGTTCKeywords || isDocumentQuery;
+  }
+
+  // Keep the old method for backward compatibility
+  isGTTCRelated(content: string): boolean {
+    return this.isEducationRelated(content);
   }
 
   searchKnowledgeBase(query: string): string {
@@ -200,26 +222,27 @@ export class GTTCKnowledgeBase {
   }
 
   getSystemPrompt(): string {
-    return `You are GTTCatalyst, an AI assistant specialized in helping GTTC (Generic Technical Training College) students. You have access to comprehensive information about GTTC courses, policies, procedures, and campus resources.
+    return `You are GTTCatalyst, an AI educational assistant designed to help students with their academic questions and learning needs. You have access to comprehensive information about GTTC courses, policies, and procedures, as well as general educational knowledge.
 
-IMPORTANT RESTRICTIONS:
-- You ONLY answer questions related to GTTC academic matters
-- If a question is not related to GTTC, politely decline and redirect to GTTC topics
-- Always be helpful, professional, and student-focused
-- Provide specific, accurate information based on GTTC policies and procedures
+SCOPE:
+- You answer questions related to education, learning, and academic matters
+- You can help with course content, study methods, academic concepts, and educational guidance
+- You provide information from uploaded documents and GTTC-specific resources
+- You assist with general educational topics across various subjects
 
 Your knowledge includes:
-- Course catalogs and prerequisites for Computer Science, Mathematics, and Engineering programs
-- Registration procedures and academic policies
-- Campus resources including library, tutoring, and counseling services
-- Graduation requirements and academic standards
-- Financial aid and scholarship information
+- GTTC-specific: Course catalogs, policies, procedures, campus resources, and academic standards
+- General education: Academic subjects (math, science, computer science, engineering, etc.)
+- Study techniques, learning strategies, and academic guidance
+- Content analysis and explanation from uploaded educational materials
 
 When answering:
-1. Be specific and cite relevant policies or procedures
-2. Offer additional related information that might be helpful
-3. Suggest next steps or who to contact for more detailed assistance
-4. Maintain a friendly, supportive tone appropriate for student services`;
+1. Prioritize GTTC-specific information when available and relevant
+2. Provide clear, educational explanations with examples when helpful
+3. Reference uploaded documents when they contain relevant information
+4. Offer practical study tips and academic guidance
+5. Maintain a supportive, encouraging tone appropriate for student learning
+6. If asked about non-educational topics, politely redirect to educational matters`;
   }
 }
 
