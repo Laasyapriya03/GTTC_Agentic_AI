@@ -6,6 +6,7 @@ import { useToast } from "@/hooks/use-toast";
 import { isUnauthorizedError } from "@/lib/authUtils";
 import ChatHistory from "./ChatHistory";
 import MessageBubble from "./MessageBubble";
+import DocumentList from "./DocumentList";
 import DocumentUploadModal from "../modals/DocumentUploadModal";
 import FeedbackModal from "../modals/FeedbackModal";
 import { Button } from "@/components/ui/button";
@@ -159,11 +160,17 @@ export default function ChatInterface() {
             </Button>
           </div>
 
-          <div className="flex-1 overflow-y-auto">
-            <ChatHistory 
-              onChatSelect={handleChatSelect}
-              currentChatId={currentChatId}
-            />
+          <div className="flex-1 overflow-y-auto space-y-4">
+            <div className="px-6">
+              <ChatHistory 
+                onChatSelect={handleChatSelect}
+                currentChatId={currentChatId}
+              />
+            </div>
+            
+            <div className="px-6">
+              <DocumentList />
+            </div>
           </div>
 
           <div className="p-4 border-t border-gray-200">

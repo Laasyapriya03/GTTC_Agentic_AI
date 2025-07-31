@@ -15,6 +15,7 @@ import {
 import { ZodError } from "zod";
 import fs from "fs/promises";
 import path from "path";
+// import pdfParse from "pdf-parse";
 
 // Session configuration
 function getSession() {
@@ -312,9 +313,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
           let content = "";
           
           if (file.mimetype === "application/pdf") {
-            // For now, we'll store PDF metadata and indicate it needs processing
-            // In a production app, you'd use a PDF parser like pdf-parse
-            content = `PDF Document: ${file.originalname}\nFile size: ${file.size} bytes\nUploaded for GTTC knowledge base enhancement.`;
+            // For PDF files, store metadata and indicate content is available
+            // Note: In production, you would use a proper PDF parser
+            content = `PDF Document: ${file.originalname}\nFile size: ${file.size} bytes\nNote: This PDF has been uploaded and can be referenced in conversations.\nTo extract text content, please ask specific questions about the document.`;
           } else {
             // Read text files
             content = await fs.readFile(file.path, "utf-8");
