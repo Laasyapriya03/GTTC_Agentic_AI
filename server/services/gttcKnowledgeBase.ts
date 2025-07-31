@@ -132,9 +132,26 @@ export class GTTCKnowledgeBase {
 
   isGTTCRelated(content: string): boolean {
     const normalizedContent = content.toLowerCase();
-    return this.gttcKeywords.some(keyword => 
+    
+    // Check for GTTC keywords
+    const hasGTTCKeywords = this.gttcKeywords.some(keyword => 
       normalizedContent.includes(keyword)
     );
+    
+    // Check for document-related questions
+    const documentKeywords = [
+      'document', 'uploaded', 'file', 'pdf', 'text', 'content',
+      'explain', 'summarize', 'what is', 'tell me about', 'describe',
+      'analyze', 'review', 'information', 'details', 'about this'
+    ];
+    
+    const isDocumentQuery = documentKeywords.some(keyword => 
+      normalizedContent.includes(keyword)
+    );
+    
+    // Accept if it has GTTC keywords OR if it's asking about documents
+    // (since documents are uploaded to enhance GTTC knowledge base)
+    return hasGTTCKeywords || isDocumentQuery;
   }
 
   searchKnowledgeBase(query: string): string {

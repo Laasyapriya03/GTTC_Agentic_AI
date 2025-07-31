@@ -35,14 +35,32 @@ export class ChatService {
       // Add any uploaded documents context
       const documents = await storage.getAllDocuments();
       if (documents.length > 0) {
-        const documentContext = documents
-          .filter(doc => doc.content.toLowerCase().includes(userMessage.toLowerCase().split(' ')[0]))
-          .slice(0, 3) // Limit to 3 most relevant documents
-          .map(doc => `Document: ${doc.originalName}\nContent: ${doc.content.substring(0, 1000)}...`)
-          .join('\n\n');
-        
-        if (documentContext) {
-          contextPrompt += `\n\nAdditional GTTC Documents:\n${documentContext}`;
+        // Better document search - look for keywords in both question and document content
+        const queryWords = userMessage.toLowerCase().split(' ');
+        const relevantDocs = documents
+          .map(doc => ({
+            ...doc,
+            relevance: queryWords.reduce((score, word) => {
+              const docContent = doc.content.toLowerCase();
+              const docName = doc.originalName.toLowerCase();
+              if (docContent.includes(word) || docName.includes(word)) {
+                return score + 1;
+              }
+              return score;
+            }, 0)
+          }))
+          .filter(doc => doc.relevance > 0 || queryWords.some(word => 
+            ['document', 'uploaded', 'file', 'pdf'].includes(word)
+          ))
+          .sort((a, b) => b.relevance - a.relevance)
+          .slice(0, 3); // Top 3 most relevant
+          
+        if (relevantDocs.length > 0) {
+          const documentContext = relevantDocs
+            .map(doc => `Document: ${doc.originalName}\nContent: ${doc.content.substring(0, 1000)}${doc.content.length > 1000 ? '...' : ''}`)
+            .join('\n\n');
+          
+          contextPrompt += `\n\nUploaded GTTC Documents:\n${documentContext}`;
         }
       }
 

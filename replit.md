@@ -46,8 +46,9 @@ Preferred communication style: Simple, everyday language.
 - **Google Gemini 2.5 Flash** integration for generating responses
 - **Custom knowledge base** with GTTC (Government Tool Room and Training Centre) specific information
 - **Context-aware responses** using chat history and uploaded documents
-- **Document processing** for enhancing AI knowledge base
-- **GTTC-only content filtering** to ensure responses are academic-focused
+- **Smart document processing** for enhancing AI knowledge base with relevance scoring
+- **Flexible GTTC content filtering** that accepts GTTC-related queries and document questions
+- **Intelligent document search** that matches user queries with uploaded content
 
 ### File Handling
 - **Document upload** system supporting multiple file types
