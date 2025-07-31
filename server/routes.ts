@@ -76,7 +76,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Auth routes
   app.post("/api/auth/login", async (req: Request, res: Response) => {
     try {
-      const { email, password } = loginSchema.parse(req.body);
+      const { email, password } = req.body;
+
+      // Basic validation
+      if (!email || !password) {
+        return res.status(400).json({ message: "Email and password are required" });
+      }
+
+      if (!email.endsWith("@gttc.gov.in")) {
+        return res.status(400).json({ message: "Only GTTC organization emails are allowed" });
+      }
 
       const user = await storage.getUserByEmail(email);
       if (!user) {
@@ -97,9 +106,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
         isAdmin: user.isAdmin,
       });
     } catch (error) {
-      if (error instanceof ZodError) {
-        return res.status(400).json({ message: error.errors[0].message });
-      }
       console.error("Login error:", error);
       res.status(500).json({ message: "Internal server error" });
     }
@@ -109,8 +115,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const { email, password, firstName, lastName } = req.body;
 
+      console.log("Registration attempt:", { email, firstName, lastName });
+
       // Validate GTTC email domain
-      if (!email.endsWith("@gttc.edu")) {
+      if (!email || !email.endsWith("@gttc.gov.in")) {
         return res.status(400).json({ message: "Only GTTC organization emails are allowed" });
       }
 

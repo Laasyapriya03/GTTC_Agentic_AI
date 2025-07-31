@@ -123,7 +123,7 @@ export const insertUserSchema = createInsertSchema(users).omit({
 });
 
 export const loginSchema = z.object({
-  email: z.string().email().refine((email) => email.endsWith('@gttc.edu'), {
+  email: z.string().email().refine((email) => email.endsWith('@gttc.gov.in'), {
     message: "Only GTTC organization emails are allowed",
   }),
   password: z.string().min(1, "Password is required"),
